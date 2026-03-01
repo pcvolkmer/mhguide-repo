@@ -23,25 +23,28 @@ package dev.pcvolkmer.umr.mhguiderepo.model
 import org.apache.commons.codec.digest.DigestUtils
 import org.springframework.data.annotation.CreatedDate
 import org.springframework.data.annotation.Id
+import org.springframework.data.annotation.LastModifiedDate
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.data.repository.CrudRepository
 import java.time.Instant
 import java.util.*
 
-typealias MafUploadId = Long
+typealias MhGuideUploadId = Long
 
 @Table("upload")
-data class MafUpload(
-    @Id val id: MafUploadId? = null,
+data class MhGuideUpload(
+    @Id val id: MhGuideUploadId? = null,
     val filename: String,
     val content: String,
     val hash: String = DigestUtils.sha256Hex(content),
     @CreatedDate
-    val createdAt: Instant = Instant.now()
+    val createdAt: Instant = Instant.now(),
+    @LastModifiedDate
+    val modifiedAt: Instant? = null
 )
 
-interface MafUploadRepository : CrudRepository<MafUpload, MafUploadId> {
-    fun findAllByOrderByCreatedAtDesc(): Iterable<MafUpload>
+interface MhGuideUploadRepository : CrudRepository<MhGuideUpload, MhGuideUploadId> {
+    fun findAllByOrderByCreatedAtDesc(): Iterable<MhGuideUpload>
 
-    fun findByHash(hash: String): Optional<MafUpload>
+    fun findByHash(hash: String): Optional<MhGuideUpload>
 }

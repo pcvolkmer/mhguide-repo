@@ -63,7 +63,7 @@ class AppIntegrationConfig {
         logger.info("Watching directory '{}' for MAF files", appSourceFsProperties.dir!!.canonicalPath)
         return IntegrationFlow
             .from(
-                Files.inboundAdapter(sourceDir!!).patternFilter("*.maf")
+                Files.inboundAdapter(sourceDir!!).patternFilter("*.json")
             ) { e -> e.poller(Pollers.fixedDelay(10.seconds.toJavaDuration())) }
             .log()
             .handle { msg ->

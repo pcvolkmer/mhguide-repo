@@ -17,22 +17,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package dev.pcvolkmer.umr.mhguiderepo.web
+package dev.pcvolkmer.umr.mhguiderepo
 
-import dev.pcvolkmer.umr.mhguiderepo.model.MafUploadId
-import dev.pcvolkmer.umr.mhguiderepo.model.MafUploadRepository
-import org.springframework.web.bind.annotation.DeleteMapping
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.RestController
+import dev.pcvolkmer.umr.mhguiderepo.model.MhGuideUploadId
 
-@RestController
-class UploadRestController(
-    private val mafUploadRepository: MafUploadRepository
-) {
+interface AppEvent
 
-    @DeleteMapping(path = ["/uploads/{id}"])
-    fun deleteUpload(@PathVariable id: MafUploadId) {
-        mafUploadRepository.deleteById(id)
-    }
+@JvmRecord
+data class FileUploadedEvent(val content: String) : AppEvent
 
-}
+@JvmRecord
+data class FileDeletionRequestedEvent(val id: MhGuideUploadId): AppEvent
