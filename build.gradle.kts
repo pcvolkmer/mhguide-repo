@@ -1,7 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.3.0"
-    kotlin("plugin.spring") version "2.3.0"
-    id("org.springframework.boot") version "4.0.3"
+    kotlin("jvm") version "2.4.20"
+    kotlin("plugin.spring") version "2.4.20"
+    id("org.springframework.boot") version "4.0.8"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -11,7 +11,7 @@ description = "mhguide-repo"
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -25,7 +25,7 @@ repositories {
     mavenCentral()
 }
 
-extra["springModulithVersion"] = "2.0.3"
+extra["springModulithVersion"] = "2.0.8"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
